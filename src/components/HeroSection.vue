@@ -1,7 +1,13 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { site } from "../content/site.js";
-import { createPhoenixReveal, revealDuration } from "./phoenix-reveal.js";
+import {
+  ashImpactY,
+  createPhoenixReveal,
+  emberFallDuration,
+  emberStartY,
+  revealDuration,
+} from "./phoenix-reveal.js";
 import "../styles/awakening.css";
 
 const hero = site.hero;
@@ -32,7 +38,7 @@ let start;
 let inView = true;
 
 const copySwapProgress = 0.4;
-const emberFadeProgress = 0.16;
+const emberFadeDuration = 100;
 
 function syncVisibility(inView) {
   visible.value = inView && !document.hidden;
@@ -49,6 +55,7 @@ function stopReveal() {
   painter = null;
   stage.value?.style.removeProperty("--copy-opacity");
   stage.value?.style.removeProperty("--ember-opacity");
+  stage.value?.style.removeProperty("--ember-position");
 }
 
 function reveal() {
@@ -70,11 +77,15 @@ function draw(now) {
   const opacity = showIncoming
     ? (progress - copySwapProgress) / (1 - copySwapProgress)
     : 1 - progress / copySwapProgress;
+  const fall = Math.min(1, elapsed / emberFallDuration);
+  const emberPosition = emberStartY + (ashImpactY - emberStartY) * fall ** 2;
+  const emberOpacity = 1 - Math.max(0, Math.min(1, (elapsed - emberFallDuration) / emberFadeDuration));
 
   stage.value.style.setProperty("--copy-opacity", opacity);
-  stage.value.style.setProperty("--ember-opacity", Math.max(0, 1 - progress / emberFadeProgress));
+  stage.value.style.setProperty("--ember-opacity", emberOpacity);
+  stage.value.style.setProperty("--ember-position", `${100 * emberPosition}%`);
   showRevealCopy.value = showIncoming;
-  painter(progress);
+  painter(elapsed);
   frame = requestAnimationFrame(draw);
 }
 
@@ -150,10 +161,9 @@ onBeforeUnmount(() => {
 
 <template>
   <section id="top" ref="stage" class="awakening" tabindex="-1" :data-state="state" :class="{ visible }">
-    <div class="awakening-art">
+    <div class="awakening-art" :style="{ '--ember-start': `${100 * emberStartY}%` }">
       <img ref="image" :src="hero.image" alt="" width="1100" height="825" fetchpriority="high" />
       <canvas ref="canvas" width="880" height="660" aria-hidden="true"></canvas>
-      <div v-if="state === 'igniting'" class="awakening-glow" aria-hidden="true"></div>
       <button
         v-if="state === 'idle' || state === 'igniting'"
         ref="ember"

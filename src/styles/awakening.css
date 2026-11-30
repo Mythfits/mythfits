@@ -23,8 +23,7 @@
 }
 
 .awakening-art img,
-.awakening-art canvas,
-.awakening-glow {
+.awakening-art canvas {
   position: absolute;
   inset: 0;
   display: block;
@@ -39,14 +38,14 @@
   visibility: hidden;
 }
 
-.awakening[data-state="igniting"] .awakening-art canvas {
+.awakening:is([data-state="idle"], [data-state="igniting"]) .awakening-art canvas {
   visibility: visible;
 }
 
 .awakening-ember {
   position: absolute;
   left: 50%;
-  top: 54%;
+  top: var(--ember-position, var(--ember-start));
   translate: -50% -50%;
   display: grid;
   width: 6rem;
@@ -93,11 +92,6 @@
 .awakening:not(.visible) .awakening-ember span,
 .awakening:not(.visible) .awakening-sparks span {
   animation-play-state: paused;
-}
-
-.awakening-glow {
-  background: radial-gradient(circle at 50% 54%, #ffd5a8 0%, #ff864884 3%, #e55d2e22 16%, transparent 31%);
-  animation: awakening-glow 0.85s ease-out both;
 }
 
 .awakening-copy {
@@ -207,6 +201,10 @@
     pointer-events: none;
   }
 
+  .awakening[data-state="igniting"] .awakening-ember span {
+    animation-play-state: paused;
+  }
+
   .awakening[data-state="igniting"] .awakening-copy h1,
   .awakening[data-state="igniting"] :is(
     .awakening-support,
@@ -228,18 +226,12 @@
   100% { transform: translate(var(--spark-drift), var(--spark-rise)); }
 }
 
-@keyframes awakening-glow {
-  0%, 100% { opacity: 0; }
-  20% { opacity: 0.75; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .awakening-ember span {
     animation: none;
   }
 
-  .awakening-sparks,
-  .awakening-glow {
+  .awakening-sparks {
     display: none;
   }
 }
