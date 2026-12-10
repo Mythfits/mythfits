@@ -36,6 +36,8 @@ Owns:
 
 The human product director may delegate product acceptance to an appropriate project owner or stakeholder.
 
+The current human product director is Zach, Mythfits founder.
+
 ### Creative and Product Partner
 
 Owns:

@@ -92,6 +92,8 @@ Maintain the applicable Playbook version or commit reference and document any ap
 
 The Playbook defines organizational standards. The Mythfits Template provides their reusable implementation.
 
+This project records its Playbook version and commit in `PLAYBOOK_VERSION`. Project-specific standards and exceptions to the default web stack are in `docs/ENGINEERING.md`.
+
 ## The Awakening
 
 The hero uses the transparent WebP from the v3 prototype. Vue manages its static, idle, igniting and revealed states. Canvas composites the staged body, wings and coals during ignition, then hands off to the static image. The prerendered page ships with the complete hero copy and links. Once the artwork decodes, visitors who allow motion can light the ember. Reduced motion keeps the static hero. The sticky header preserves access to the rest of the page across all hero states.

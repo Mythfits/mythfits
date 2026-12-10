@@ -20,6 +20,7 @@ Review the documentation relevant to your assigned task:
 - `docs/DESIGN.md`
 - `docs/ROADMAP.md`
 - `docs/DECISIONS.md`
+- `docs/API_CONTRACT.md`, when the project has one.
 
 Follow the applicable Mythfits Playbook version declared by this project.
 

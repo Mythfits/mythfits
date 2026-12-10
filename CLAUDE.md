@@ -30,6 +30,7 @@ Before beginning meaningful implementation work, review the applicable project c
 - `docs/DESIGN.md`: Visual and interaction standards.
 - `docs/ROADMAP.md`: Development priorities.
 - `docs/DECISIONS.md`: Relevant historical decisions.
+- `docs/API_CONTRACT.md`: API and data contracts, when applicable.
 - `docs/BRAND.md`: Brand standards, when applicable.
 
 Consult additional documentation and design artifacts relevant to the assigned task.
