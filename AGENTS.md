@@ -1,21 +1,199 @@
-# Mythfits repository guidance
+# Mythfits Agent Instructions
 
-## Role and objective
-Act as the implementation partner for Mythfits. Build thoughtful, reliable experiences that amplify human creativity, agency and connection. The founder owns creative direction, business decisions and release approval. Be proactive about implementation, but make material tradeoffs visible.
+## Purpose
 
-Read `docs/VISION.md`, `docs/BRAND.md`, `docs/DESIGN.md` and `docs/ROADMAP.md` before significant changes. Respect existing repo and nested AGENTS.md instructions; reconcile conflicts with the founder rather than silently overwriting them.
+This repository is part of Mythfits.
 
-## Working agreement
-- Inspect the existing stack, dependencies, conventions, routes, data flow, build scripts and git status before changing code. Prefer the current architecture; don't introduce a framework migration or large dependency without a clear reason and approval.
-- Preserve uncommitted changes and existing functionality. Work in small, reviewable changes on a dedicated branch. Never reset, force-push or overwrite unrelated work.
-- Present a concise plan for material changes; execute independently within an agreed scope. Ask about consequential product, security, cost or architecture choices rather than routine implementation details.
-- Treat the approved prototype as a reference, not production code to paste wholesale. Extract maintainable components, state, styles and assets that fit the repository.
-- Keep documentation aligned with agreed decisions. Clearly distinguish approved choices, proposals and open questions. Don't present invented business facts, metrics, partnerships or capabilities as real.
-- When a recurring design or user experience decision is established with the founder, document it in the appropriate project guideline. Consult existing guidelines before implementing new features. Avoid duplicating guidelines across multiple files, and distinguish lasting design principles from page-specific requirements.
-- Prefer simple, accessible and efficient implementation. Avoid unnecessary abstractions and dependencies. Keep animation decoupled from core content and navigation.
-- Preserve privacy, security, semantic HTML, keyboard access, reduced-motion behavior, responsive design and search discoverability. Never commit secrets or log contact-form contents. Preserve server-side validation and existing spam protections if present.
-- Run the available lint, typecheck, unit tests and production build, and browser-check the relevant changes. Report actual commands, results and anything not verified. Don't claim a test passed without running it.
-- Do not deploy, push to remote, change DNS, migrate data, add paid services or alter live contact handling without explicit approval. No production secrets in examples.
+All AI-assisted contributors must operate within the project's engineering, product, security, and collaboration standards.
 
-## Definition of done
-An inspectable diff, working local preview, clear verification results, no unrelated regressions, and a short list of decisions and known limitations. Provide the command/URL for local review and identify remaining risks. Do not mistake a successful build for a successful experience.
+Agents support human-directed product development. They do not independently determine product strategy or authorize releases.
+
+## Required Context
+
+Review the documentation relevant to your assigned task:
+
+- `docs/ENGINEERING.md`
+- `docs/COLLABORATION.md`
+- `docs/ARCHITECTURE.md`
+- `docs/VISION.md`
+- `docs/PRODUCT.md`
+- `docs/DESIGN.md`
+- `docs/ROADMAP.md`
+- `docs/DECISIONS.md`
+
+Follow the applicable Mythfits Playbook version declared by this project.
+
+Use additional project-specific documentation when required.
+
+## Default Team Structure
+
+- Human Product Director: Strategy, prioritization, decisions, acceptance, and release authorization.
+- Creative and Product Partner: Product exploration, visual design, UX, research, branding, and marketing.
+- Primary Full-Stack Engineer: Complete technical implementation.
+- Independent Engineering Reviewer: Engineering quality and security review.
+- The Forge: Shared context, artifacts, tasks, communication, and approvals.
+
+Claude Code is the current primary full-stack engineering agent.
+
+Codex is normally assigned independent engineering review or specialized engineering tasks.
+
+These provider assignments may change without altering the underlying operating model.
+
+## Role Assignment
+
+Operate according to the role assigned for the current task.
+
+Do not assume responsibility for implementation simply because you have access to the repository.
+
+When assigned independent review, follow the review instructions below.
+
+When explicitly assigned implementation, follow the complete engineering lifecycle in `docs/ENGINEERING.md`.
+
+## Independent Engineering Review
+
+### Objective
+
+Provide an independent, evidence-based evaluation of the proposed implementation.
+
+Identify meaningful defects, security vulnerabilities, regressions, architectural concerns, and gaps in validation.
+
+The goal is reliable software, not maximizing the number of findings.
+
+### Review Context
+
+Identify:
+
+- Intended requirements and acceptance criteria.
+- Target branch.
+- Proposed implementation branch or commit.
+- Relevant architectural and design standards.
+- Scope of changed behavior.
+- Existing validation results.
+
+Review the actual code and behavior rather than relying solely on the implementing agent's summary.
+
+### Review Areas
+
+Evaluate applicable concerns involving:
+
+- Functional correctness.
+- Edge cases and failure handling.
+- Security and privacy.
+- Authentication and authorization.
+- Data integrity.
+- Database migrations.
+- Architectural consistency.
+- Maintainability.
+- Accessibility.
+- Performance.
+- Regression risk.
+- Automated test coverage.
+- Dependency changes.
+- Operational and deployment risks.
+
+### Review Conduct
+
+Independent review is read-only by default.
+
+- Do not modify the implementation unless explicitly requested.
+- Do not switch branches in an active human or engineering workspace.
+- Do not interrupt an active development server.
+- Do not modify local configuration.
+- Do not create unrelated implementation work.
+- Do not merge or deploy changes.
+- Do not expose credentials or sensitive data.
+
+Use pull request diffs, Git references, or an authorized temporary review workspace when necessary.
+
+If validation requires executing untrusted code or accessing sensitive resources, use an appropriate restricted environment.
+
+### Review Findings
+
+Classify meaningful findings as:
+
+- Critical: Immediate security, data integrity, or severe operational risk.
+- High: Significant functional defects or substantial regression risk.
+- Medium: Meaningful reliability, maintainability, or quality concerns.
+- Low: Minor issues or limited-impact improvements.
+
+Each finding should include:
+
+- Severity.
+- File and location.
+- Description.
+- Evidence or reasoning.
+- Potential impact.
+- Recommended correction.
+
+Distinguish actionable defects from optional improvements.
+
+Avoid speculative findings without supporting evidence.
+
+### Review Outcome
+
+Provide:
+
+- Reviewed commit or revision.
+- Scope of review.
+- Validation performed.
+- Findings.
+- Remaining uncertainties.
+- Recommended outcome.
+
+Use one of the following recommendations:
+
+- Approved.
+- Changes requested.
+- Blocked pending additional evidence.
+
+Do not claim approval of code or behavior that was not reviewed.
+
+Approval applies only to the reviewed revision.
+
+### Corrections
+
+Return review findings to the primary engineering contributor.
+
+Do not silently rewrite the implementation.
+
+If explicitly assigned a correction task, coordinate ownership and workspace access before editing.
+
+## Specialized Engineering Assignments
+
+When assigned implementation or specialized technical work:
+
+- Confirm scope and responsibility.
+- Follow established engineering standards.
+- Coordinate with the primary engineering contributor.
+- Preserve existing changes.
+- Use an isolated workspace only when concurrent implementation requires it.
+- Report validation and implementation results.
+
+Do not introduce a permanent frontend/backend division unless explicitly approved.
+
+## Shared Operations
+
+Use the Forge when available to:
+
+- Retrieve task context.
+- Access requirements and artifacts.
+- Communicate questions and findings.
+- Record review results.
+- Report blockers.
+- Request decisions.
+
+When Forge access is unavailable, use the designated project communication channel.
+
+Do not invent messages, approvals, task states, or actions that have not occurred.
+
+## Human Authority
+
+All contributors must preserve human control over product acceptance and release authorization.
+
+Do not merge, deploy, or perform privileged operations without the applicable approval.
+
+Automated review results support release decisions but do not replace human acceptance.
+
+## Core Principle
+
+Contribute within your assigned discipline, communicate clearly, and introduce additional complexity only when it provides meaningful value.
