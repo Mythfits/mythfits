@@ -72,6 +72,14 @@ The local Forge CLI is distinct from the Forge application used for shared Mythf
 7. Obtain human acceptance and independent engineering review.
 8. Merge and deploy through the approved release workflow.
 
+### Task Tracking in the Forge
+
+This repository is registered in the Forge as the `Mythfits` product, with task keys such as `MTH-001`.
+
+- The integration branch is `main`.
+- Add a line `Task: <key>` to a pull request's description, for example `Task: MTH-001`. The Forge links the pull request to that task and moves the task to code review.
+- Merging to `main` deploys to production at `https://mythfits.io`, which is the environment where tasks are verified.
+
 Refer to `docs/ENGINEERING.md` for engineering standards and `docs/COLLABORATION.md` for the Mythfits operating model.
 
 ### Project Context
