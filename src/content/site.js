@@ -113,6 +113,8 @@ export const site = {
       name: "YourPTA",
       tagline: "Less administration. More community.",
       previewLabel: "Interface concept: illustrative YourPTA interface",
+      summary: "The everyday work of parent-teacher associations should be simpler. YourPTA is designed to reduce administrative burden, preserve knowledge across volunteer leadership transitions and make technology accessible.",
+      demonstrates: "A recurring organizational problem, approached as a reusable product rather than a one-off website.",
     },
     {
       id: "forge",
@@ -120,6 +122,8 @@ export const site = {
       name: "The Forge",
       tagline: "A better way to work.",
       previewLabel: "Interface concept: illustrative Forge operations dashboard",
+      summary: "Our internal operating environment brings product development, organizational knowledge and collaboration together, helping a small team coordinate work without unnecessary handoffs.",
+      demonstrates: "A practical example of designing the way we work, not just the products we deliver.",
     },
     {
       id: "hearth",
@@ -127,6 +131,8 @@ export const site = {
       name: "The Hearth",
       tagline: "Discover what you’re capable of becoming.",
       previewLabel: "Interface concept: illustrative Hearth discipline map",
+      summary: "A digital space for exploring interests, developing skills and pursuing meaningful experiences, inspired by a belief that personal growth should extend beyond the screen.",
+      demonstrates: "An exploration of how imaginative technology can encourage people to engage more fully with life.",
     },
   ],
   // Founder descriptions are drafts until Zach and Kerry approve them.
@@ -257,6 +263,7 @@ export const site = {
         title: [{ text: "Ideas into " }, { text: "reality.", accent: true }],
         lede: "The products we are developing reflect our curiosity, our capabilities and our belief that thoughtfully designed technology can make everyday life better.",
       },
+      demonstratesLabel: "What it demonstrates:",
       callout: {
         ...defaultCallout,
         title: "Let’s build what comes next.",

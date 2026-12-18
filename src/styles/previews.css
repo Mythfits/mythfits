@@ -248,6 +248,17 @@
   transform: translate(-50%, -50%);
 }
 
+/* The larger panel on the Our Work page is the same drawing, magnified. */
+.work-detail .preview {
+  height: 340px;
+  padding: 50px 30px 0;
+}
+
+.work-detail .mock-window {
+  max-width: 320px;
+  zoom: 1.45;
+}
+
 @media (max-width: 950px) {
   .preview {
     height: 190px;
@@ -267,5 +278,16 @@
 
   .mock-window {
     height: 190px;
+  }
+}
+
+@media (max-width: 950px) {
+  .work-detail .preview {
+    height: 270px;
+    padding: 35px 20px 0;
+  }
+
+  .work-detail .mock-window {
+    zoom: 1.15;
   }
 }
