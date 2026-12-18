@@ -7,23 +7,41 @@ V2 repositions the site from an idea-submission studio to an independent product
 | Task | Goal | Status |
 |---|---|---|
 | MTH-001 | Configure the repository and release workflow in the Forge. | Done |
-| MTH-002 | Foundation: five prerendered routes, shared header and footer, design tokens, centralized copy, updated docs. | In progress |
-| MTH-003 | Rebuild the homepage and phoenix hero from the design reference. | Not started |
-| MTH-004 | Capabilities and About pages. | Not started |
-| MTH-005 | Portfolio page and approved product visuals. | Not started |
-| MTH-006 | Replace idea submission with a commercial inquiry. | Not started |
-| MTH-007 | SEO, responsive QA and release readiness. | Not started |
+| MTH-002 | Foundation: five prerendered routes, shared header and footer, design tokens, centralized copy, updated docs. | Implemented, in review |
+| MTH-003 | Rebuild the homepage and phoenix hero from the design reference. | Implemented, in review |
+| MTH-004 | Capabilities and About pages. | Implemented, in review |
+| MTH-005 | Portfolio page and product visuals. | Page implemented with screenshots supplied by Zach. Product status wording and Kerry's review outstanding |
+| MTH-006 | Replace idea submission with a commercial inquiry. | Implemented, in review. Delivery test through Resend outstanding |
+| MTH-007 | SEO, responsive QA and release readiness. | Local checks done. Human acceptance, independent review and release outstanding |
 
-### What the foundation leaves for later tasks
+V2 work is held on the `v2` branch. Task branches are stacked pull requests into it, and `v2` merges to `main` only at release, because merging to `main` deploys to mythfits.io.
 
-- The homepage has the V2 hero and closing call to action. Its other sections are MTH-003.
-- Capabilities, Our Work and About have their page hero and closing call to action. Their bodies are MTH-004 and MTH-005.
-- `/contact` still serves the V1 idea form and its wording, with delivery unchanged, until MTH-006.
+### V2 local release checks (2026-12-18)
+
+Run against `npm run preview` in headless Chromium with synthetic data.
+
+- **Routes and links.** All five routes and the 404 page load directly with their own prerendered HTML. Every internal link and the three `/work` anchors resolve. No console errors, failed requests or broken images.
+- **Search and sharing.** Each route has a unique title and description, a canonical URL matching its address, social tags and valid structured data. Only `404.html` carries `noindex`. The sitemap lists the five routes. The share image is unchanged from V1.
+- **Responsive behavior.** No horizontal overflow at 320, 360, 390, 480, 768 and 1440 pixels wide or at 844×390. Renders were inspected at 390, 768 and 1440.
+- **Accessibility.** Axe reported zero WCAG 2.0/2.1 A/AA violations on every route at 390 and 1440 and in the form's error state, and left some contrast checks for manual review. One `h1` per page with no skipped heading levels. Skip link, tab order, mobile menu, Escape and no-JavaScript navigation work. With reduced motion, transitions are off and no animation runs. The hero copy never depends on motion.
+- **Contact form.** Validation, error focus, a failed request that keeps the visitor's answers, a successful synthetic inquiry and reset work by keyboard at 390. The local endpoint and the production function reject invalid, malformed and oversize requests and drop honeypot submissions.
+- **Weight.** The homepage loads about 459 kB of same-origin files uncompressed, of which the hero artwork is 295 kB and the script 104 kB.
+
+### Before V2 can release
+
+1. **Product acceptance.** Kerry reviews layout, copy, meta descriptions and the share image on every page.
+2. **Founder descriptions.** Zach and Kerry approve the descriptions on the homepage and About page.
+3. **Product visuals and status.** Confirm each product's release status and wording. Confirm the three screenshots are cleared for public use: the YourPTA image names Swansfield Elementary PTA, and the Forge image shows real product and task names.
+4. **Hosted checks.** On a Vercel preview or staging deployment, confirm each route, the trailing-slash redirect, the 404 page and its status, and the indexing headers.
+5. **Form delivery.** With the Resend configuration confirmed, send a synthetic inquiry to a designated test recipient and check the email content and reply-to.
+6. **Independent engineering review** of the `v2` branch, and checks in browsers other than Chromium and with a screen reader.
+7. **Release approval.** Merge `v2` to `main` on approval, keep the previous deployment available for rollback, then smoke-test production: pages, form, canonical URLs, robots file and sitemap.
 
 ### Open questions
 
-- **How V2 reaches production.** Merging to `main` deploys to mythfits.io, and V2 should not launch page by page. The founder needs to choose how task branches are held until release.
 - Founder descriptions, product status labels and product images need approval from Zach and Kerry.
+- The Hearth screenshot names disciplines such as Tinker Town and carries the Mythfits name and the tagline "Real-world quests for a more capable, connected life". Kerry should confirm they are right for the public product page.
+- Whether to make a V2 share image.
 
 ## V1: The Awakening (complete)
 

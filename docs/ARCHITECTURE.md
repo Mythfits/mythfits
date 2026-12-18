@@ -34,9 +34,9 @@ In the browser, `src/main.js` matches `location.pathname` to a route and hydrate
 | `src/content/site.js` | All public copy, navigation, page metadata and form labels |
 | `src/routes.js` | Route table and matching |
 | `src/pages/` | One component per route, composing shared components |
-| `src/components/` | Shared components: header, footer, brand link, heroes, call to action band, action links, product concept panels, process steps, inquiry form |
+| `src/components/` | Shared components: header, footer, brand link, heroes, call to action band, action links, product screenshots, process steps, inquiry form |
 | `src/styles/tokens.css` | Design tokens, documented in [brand](BRAND.md) |
-| `src/styles/main.css`, `sections.css`, `previews.css`, `form.css` | Base, section, concept panel and form styles. Styles are global and plain CSS |
+| `src/styles/main.css`, `sections.css`, `previews.css`, `form.css` | Base, section, product screenshot and form styles. Styles are global and plain CSS |
 | `mythfits-assets/` | Source images, copied to `public/` by `npm run assets` |
 | `scripts/` | Asset copy, prerender and image optimization |
 | `server/` | Local development plugins and the shared form validation |
