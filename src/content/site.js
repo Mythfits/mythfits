@@ -51,6 +51,95 @@ export const site = {
       { href: "/contact", label: "Contact" },
     ],
   },
+  // Shared across pages: the homepage summarizes what the inner pages describe in full.
+  capabilities: [
+    {
+      id: "product-development",
+      eyebrow: "Product development",
+      title: "Build something new.",
+      text: "Turn an opportunity into a useful, sustainable product.",
+      examples: [
+        "Product discovery and prioritization",
+        "Prototype and validate with users",
+        "Design, build and launch a maintainable product",
+      ],
+    },
+    {
+      id: "operational-improvement",
+      eyebrow: "Operational improvement",
+      title: "Make more possible.",
+      text: "Find the friction in your work and eliminate it, through better processes, tools and thoughtful automation.",
+      examples: [
+        "Map workflows and recurring bottlenecks",
+        "Simplify or eliminate unnecessary steps",
+        "Automate repetitive work where it creates value",
+      ],
+    },
+    {
+      id: "technology-modernization",
+      eyebrow: "Technology modernization",
+      title: "Move beyond limitations.",
+      text: "Replace disconnected or outdated systems with foundations that support growth.",
+      examples: [
+        "Evaluate existing systems and total cost",
+        "Integrate tools and reduce duplication",
+        "Modernize incrementally with clear priorities",
+      ],
+    },
+    {
+      id: "ongoing-partnership",
+      eyebrow: "Ongoing partnership",
+      title: "Grow with confidence.",
+      text: "Gain a partner who understands the bigger picture and can help you make and execute technology decisions.",
+      examples: [
+        "Plan improvements around business outcomes",
+        "Maintain and evolve agreed systems",
+        "Build long-term capability without unnecessary overhead",
+      ],
+    },
+  ],
+  process: [
+    { title: "Understand", text: "Find the real problem, not just the requested solution." },
+    { title: "Simplify", text: "Challenge assumptions and remove unnecessary work." },
+    { title: "Create", text: "Build the right solution with focus and care." },
+    { title: "Operate", text: "Keep it reliable, maintainable and economical." },
+    { title: "Evolve", text: "Measure what matters and improve with experience." },
+  ],
+  // Product panels are illustrations labeled as concepts until approved screenshots replace them.
+  products: [
+    {
+      id: "pta",
+      tag: "Community technology",
+      name: "YourPTA",
+      tagline: "Less administration. More community.",
+      previewLabel: "Interface concept: illustrative YourPTA interface",
+    },
+    {
+      id: "forge",
+      tag: "Internal operations platform",
+      name: "The Forge",
+      tagline: "A better way to work.",
+      previewLabel: "Interface concept: illustrative Forge operations dashboard",
+    },
+    {
+      id: "hearth",
+      tag: "Intentional living",
+      name: "The Hearth",
+      tagline: "Discover what you’re capable of becoming.",
+      previewLabel: "Interface concept: illustrative Hearth discipline map",
+    },
+  ],
+  // Founder descriptions are drafts until Zach and Kerry approve them.
+  founders: [
+    {
+      name: "Zach Diehl",
+      strengths: "Engineering, product development and technology operations.",
+    },
+    {
+      name: "Kerry Diehl",
+      strengths: "Operations, product strategy and the customer experience.",
+    },
+  ],
   pages: {
     home: {
       meta: {
@@ -79,6 +168,57 @@ export const site = {
           alt: "A copper phoenix rises from glowing embers, one wing unfinished and one complete",
         },
         mission: "Technology should improve the human experience, not replace it.",
+      },
+      different: {
+        eyebrow: "Why we’re different",
+        title: [
+          { text: "Doing more.", breakAfter: true },
+          { text: "With less. " },
+          { text: "Faster.", accent: true },
+        ],
+        text: "We’re operators, not just engineers. We look at the whole problem, challenge unnecessary complexity and focus our effort where it creates the most value. Better outcomes don’t have to come with bigger teams or bigger budgets.",
+        pillars: [
+          {
+            label: "Capability",
+            title: "Think across disciplines.",
+            text: "Strategy, design, engineering and operations work together, not in isolated handoffs.",
+          },
+          {
+            label: "Resourcefulness",
+            title: "Make every resource count.",
+            text: "Reuse what works, simplify what doesn't and reinvest the time and resources we save.",
+          },
+          {
+            label: "Execution",
+            title: "Shorten the path to value.",
+            text: "Make decisions close to the work, test early and build sustainable solutions that keep delivering.",
+          },
+        ],
+      },
+      capabilities: {
+        eyebrow: "What we do",
+        title: [{ text: "Your challenges.", breakAfter: true }, { text: "Our capabilities." }],
+        lede: "From growing businesses to volunteer-led organizations, we work with people who want to make the most of what they have.",
+        action: { label: "Explore Capabilities", href: "/capabilities" },
+      },
+      work: {
+        eyebrow: "What we’re building",
+        title: [{ text: "We don’t just advise.", breakAfter: true }, { text: "We build." }],
+        text: "Our own products are where we put our principles into practice.",
+        action: { label: "View Our Work", href: "/work", secondary: true },
+        cardLink: "Explore the project",
+      },
+      process: {
+        eyebrow: "How we operate",
+        title: "From possibility to progress.",
+        lede: "We look beyond delivery and consider what it takes for a solution to thrive over time.",
+      },
+      founders: {
+        eyebrow: "Who we are",
+        title: [{ text: "Small by design.", breakAfter: true }, { text: "Ambitious by nature." }],
+        lede: "We’re Zach and Kerry, two complementary operators building Mythfits around a simple belief: capability matters more than size.",
+        text: "We combine our strengths to solve meaningful problems, build sustainable solutions and create more value with fewer resources.",
+        action: { label: "Get to Know Us", href: "/about" },
       },
       callout: defaultCallout,
     },
