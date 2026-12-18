@@ -5,8 +5,7 @@
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "mythfits-gamma.vercel.app" }],
-      "trailingSlash": false,
-  "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ]
 }
