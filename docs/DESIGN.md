@@ -38,9 +38,9 @@ Page bodies, in order:
 - **About.** The two founders, the operating philosophy and its three values.
 - **Contact.** An introduction, what happens next, and the inquiry form.
 
-### Product concept panels
+### Product screenshots
 
-Until approved screenshots exist, each product is shown with an illustrated panel drawn in HTML and CSS. Every panel carries a visible "Interface concept" label and is exposed to assistive technology as one image with a label that says it is a concept. Don't remove the label or present a panel as a screenshot.
+Each product is shown with a real screenshot, kept in `mythfits-assets/work/` as WebP at 760 and 1520 pixels wide, with alt text in `src/content/site.js`. The reference's illustrated panels are not used. Replace a screenshot only with another real one that is cleared for public use.
 
 ## Requirements
 

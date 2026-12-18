@@ -10,7 +10,7 @@ V2 repositions the site from an idea-submission studio to an independent product
 | MTH-002 | Foundation: five prerendered routes, shared header and footer, design tokens, centralized copy, updated docs. | Implemented, in review |
 | MTH-003 | Rebuild the homepage and phoenix hero from the design reference. | Implemented, in review |
 | MTH-004 | Capabilities and About pages. | Implemented, in review |
-| MTH-005 | Portfolio page and product visuals. | Page implemented with labeled concept panels. Approved screenshots outstanding |
+| MTH-005 | Portfolio page and product visuals. | Page implemented with screenshots supplied by Zach. Product status wording and Kerry's review outstanding |
 | MTH-006 | Replace idea submission with a commercial inquiry. | Implemented, in review. Delivery test through Resend outstanding |
 | MTH-007 | SEO, responsive QA and release readiness. | Local checks done. Human acceptance, independent review and release outstanding |
 
@@ -31,7 +31,7 @@ Run against `npm run preview` in headless Chromium with synthetic data.
 
 1. **Product acceptance.** Kerry reviews layout, copy, meta descriptions and the share image on every page.
 2. **Founder descriptions.** Zach and Kerry approve the descriptions on the homepage and About page.
-3. **Product visuals and status.** Confirm each product's release status and wording. Supply approved screenshots with no private data, or accept the labeled concept panels for launch.
+3. **Product visuals and status.** Confirm each product's release status and wording. Confirm the three screenshots are cleared for public use: the YourPTA image names Swansfield Elementary PTA, and the Forge image shows real product and task names.
 4. **Hosted checks.** On a Vercel preview or staging deployment, confirm each route, the trailing-slash redirect, the 404 page and its status, and the indexing headers.
 5. **Form delivery.** With the Resend configuration confirmed, send a synthetic inquiry to a designated test recipient and check the email content and reply-to.
 6. **Independent engineering review** of the `v2` branch, and checks in browsers other than Chromium and with a screen reader.
@@ -40,7 +40,7 @@ Run against `npm run preview` in headless Chromium with synthetic data.
 ### Open questions
 
 - Founder descriptions, product status labels and product images need approval from Zach and Kerry.
-- The Hearth concept panel names areas such as Tinker Town, which come from the internal vision. Kerry should confirm they are right for the public product page.
+- The Hearth screenshot names disciplines such as Tinker Town and carries the Mythfits name and the tagline "Real-world quests for a more capable, connected life". Kerry should confirm they are right for the public product page.
 - Whether to make a V2 share image.
 
 ## V1: The Awakening (complete)
