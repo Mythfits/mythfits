@@ -6,7 +6,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = resolve(root, "mythfits-assets");
 const target = resolve(root, "public");
 
-for (const folder of ["brand", "icons", "hero"]) {
+for (const folder of ["brand", "icons", "hero", "work"]) {
   const dest = resolve(target, folder);
   mkdirSync(dest, { recursive: true });
   cpSync(resolve(source, folder), dest, { recursive: true });

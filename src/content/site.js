@@ -105,28 +105,52 @@ export const site = {
     { title: "Operate", text: "Keep it reliable, maintainable and economical." },
     { title: "Evolve", text: "Measure what matters and improve with experience." },
   ],
-  // Product panels are illustrations labeled as concepts until approved screenshots replace them.
+  // Product images are real screenshots supplied by Zach (Forge task MTH-005). Sources are in mythfits-assets/work.
   products: [
     {
       id: "pta",
       tag: "Community technology",
       name: "YourPTA",
       tagline: "Less administration. More community.",
-      previewLabel: "Interface concept: illustrative YourPTA interface",
+      screenshot: {
+        src: "/work/yourpta-1520.webp",
+        srcset: "/work/yourpta-760.webp 760w, /work/yourpta-1520.webp 1520w",
+        width: 1520,
+        height: 727,
+        alt: "Screenshot of a school PTA home page built on YourPTA, with a welcome message, Join and Volunteer buttons, and links to the calendar, newsletters and volunteering",
+      },
+      summary: "The everyday work of parent-teacher associations should be simpler. YourPTA is designed to reduce administrative burden, preserve knowledge across volunteer leadership transitions and make technology accessible.",
+      demonstrates: "A recurring organizational problem, approached as a reusable product rather than a one-off website.",
     },
     {
       id: "forge",
       tag: "Internal operations platform",
       name: "The Forge",
       tagline: "A better way to work.",
-      previewLabel: "Interface concept: illustrative Forge operations dashboard",
+      screenshot: {
+        src: "/work/the-forge-1520.webp",
+        srcset: "/work/the-forge-760.webp 760w, /work/the-forge-1520.webp 1520w",
+        width: 1520,
+        height: 731,
+        alt: "Screenshot of The Forge dashboard, showing projects, a task board, recent handoffs, quality gates, the playbook and the roadmap",
+      },
+      summary: "Our internal operating environment brings product development, organizational knowledge and collaboration together, helping a small team coordinate work without unnecessary handoffs.",
+      demonstrates: "A practical example of designing the way we work, not just the products we deliver.",
     },
     {
       id: "hearth",
       tag: "Intentional living",
       name: "The Hearth",
       tagline: "Discover what you’re capable of becoming.",
-      previewLabel: "Interface concept: illustrative Hearth discipline map",
+      screenshot: {
+        src: "/work/the-hearth-1520.webp",
+        srcset: "/work/the-hearth-760.webp 760w, /work/the-hearth-1520.webp 1520w",
+        width: 1520,
+        height: 725,
+        alt: "Screenshot of The Hearth explore screen, a wheel of eight disciplines around a central ember with The Kitchen selected",
+      },
+      summary: "A digital space for exploring interests, developing skills and pursuing meaningful experiences, inspired by a belief that personal growth should extend beyond the screen.",
+      demonstrates: "An exploration of how imaginative technology can encourage people to engage more fully with life.",
     },
   ],
   // Founder descriptions are drafts until Zach and Kerry approve them.
@@ -257,6 +281,7 @@ export const site = {
         title: [{ text: "Ideas into " }, { text: "reality.", accent: true }],
         lede: "The products we are developing reflect our curiosity, our capabilities and our belief that thoughtfully designed technology can make everyday life better.",
       },
+      demonstratesLabel: "What it demonstrates:",
       callout: {
         ...defaultCallout,
         title: "Let’s build what comes next.",

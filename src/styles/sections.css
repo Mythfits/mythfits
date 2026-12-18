@@ -283,10 +283,57 @@
   margin-bottom: 0.75rem;
 }
 
+.work-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 58px;
+  align-items: center;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 1rem;
+}
+
+.work-detail:first-child {
+  padding-top: 0;
+}
+
+.work-detail > * {
+  min-width: 0;
+}
+
+.work-detail .eyebrow {
+  margin-bottom: 0.7rem;
+}
+
+.work-detail h2 {
+  margin-bottom: 1rem;
+}
+
+.work-tagline {
+  margin-bottom: 1rem;
+  color: var(--text);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.work-detail p + p {
+  margin-top: 1rem;
+}
+
+.work-detail strong {
+  color: var(--text);
+}
+
 @media (max-width: 950px) {
   .intro-grid,
   .split {
     gap: 35px;
+  }
+
+  .work-detail {
+    gap: 30px;
   }
 
   .work-grid {
@@ -302,6 +349,7 @@
   .intro-grid,
   .split,
   .service-detail,
+  .work-detail,
   .team-grid {
     grid-template-columns: 1fr;
     gap: 25px;

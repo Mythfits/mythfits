@@ -65,7 +65,7 @@ const page = site.pages.home;
       <ul class="work-grid">
         <li v-for="product in site.products" :key="product.id">
           <a class="work-card" :href="`/work#${product.id}`">
-            <ProductPreview :product="product" />
+            <ProductPreview :product="product" sizes="(min-width: 951px) 33vw, 100vw" />
             <div class="work-info">
               <p class="work-tag">{{ product.tag }}</p>
               <h3>{{ product.name }}</h3>
