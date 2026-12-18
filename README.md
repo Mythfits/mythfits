@@ -1,6 +1,6 @@
 # Mythfits website
 
-Mythfits is a Vue 3 and Vite single-page site. The production build prerenders the page and adds structured data. Vite serves the local idea form endpoint and writes valid local submissions to the ignored `data/submissions.json` file. The separate Vercel function handles production submissions through Resend.
+The website for Mythfits, an independent product and operations studio. It is a Vue 3 and Vite site with five routes: `/`, `/capabilities`, `/work`, `/about` and `/contact`. The production build prerenders each route to its own HTML file with its metadata and structured data. Vite serves the local contact form endpoint and writes valid local inquiries to the ignored `data/inquiries.json` file. The separate Vercel function handles production submissions through Resend.
 
 ## Local Development
 
@@ -13,11 +13,11 @@ Install the runtime, package manager, and development services required by this 
 
 ### Environment Configuration
 
-Local development needs no environment file: the Vite idea form endpoint writes to `data/submissions.json` and sends no email.
+Local development needs no environment file: the Vite contact form endpoint writes to `data/inquiries.json` and sends no email.
 
 Never commit real credentials or use production credentials for routine local development.
 
-The production idea form function (`api/ideas.js`) reads `RESEND_API_KEY`, `IDEAS_FROM` and `IDEAS_TO` from the Vercel project settings. Use scoped development credentials if you test it outside production.
+The production contact form function (`api/inquiries.js`) reads `RESEND_API_KEY`, `IDEAS_FROM` and `IDEAS_TO` from the Vercel project settings. Use scoped development credentials if you test it outside production.
 
 ### Running the Site
 
@@ -29,7 +29,7 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Copy assets and start the Vite development server |
-| `npm run build` | Production build, server render and prerender |
+| `npm run build` | Production build, server render and prerender of every route |
 | `npm run preview` | Build and serve the prerendered site at <http://127.0.0.1:4173/> |
 | `npm run optimize-images` | Regenerate optimized hero images |
 
@@ -84,13 +84,14 @@ Refer to `docs/ENGINEERING.md` for engineering standards and `docs/COLLABORATION
 
 ### Project Context
 
+- `docs/ARCHITECTURE.md`: Routes, rendering, source layout and hosting.
 - `docs/VISION.md`: Project purpose and direction.
 - `docs/BRAND.md`: Brand standards.
 - `docs/DESIGN.md`: Design and interaction standards.
 - `docs/ROADMAP.md`: Development priorities.
 - `docs/ENGINEERING.md`: Engineering standards.
 - `docs/COLLABORATION.md`: Collaboration standards.
-- `docs/archive/awakening/`: Original Awakening prototype and master artwork.
+- `docs/archive/`: The V1 Awakening prototype, master artwork and V1 concept illustration.
 
 ### Mythfits Playbook
 
@@ -102,6 +103,12 @@ The Playbook defines organizational standards. The Mythfits Template provides th
 
 This project records its Playbook version and commit in `PLAYBOOK_VERSION`. Project-specific standards and exceptions to the default web stack are in `docs/ENGINEERING.md`.
 
-## The Awakening
+## Changing the site
 
-The hero uses the transparent WebP from the v3 prototype. Vue manages its static, idle, igniting and revealed states. Canvas composites the staged body, wings and coals during ignition, then hands off to the static image. The prerendered page ships with the complete hero copy and links. Once the artwork decodes, visitors who allow motion can light the ember. Reduced motion keeps the static hero. The sticky header preserves access to the rest of the page across all hero states.
+- **Copy and metadata.** Edit `src/content/site.js`. Headings, navigation, page titles, descriptions and form labels all live there.
+- **Colors, type and spacing.** Edit the tokens in `src/styles/tokens.css`. [Brand](docs/BRAND.md) explains each one.
+- **Pages.** Each route has a component in `src/pages/` built from the shared components in `src/components/`. [Architecture](docs/ARCHITECTURE.md) explains how to add a route.
+
+## Design reference
+
+The V2 design handoff is the approved layout and copy baseline. It lives in the private Mythfits playbook, and [design](docs/DESIGN.md) explains how to open it locally. The V1 site, The Awakening, is retired and its prototype is kept in the [design archive](docs/archive/awakening/).

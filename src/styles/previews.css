@@ -1,0 +1,20 @@
+/* Product screenshots. All three sources are close to 21:10, so one frame fits them. */
+
+.preview {
+  overflow: hidden;
+  aspect-ratio: 21 / 10;
+  background: var(--night);
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.work-detail .preview {
+  border: 1px solid var(--rule);
+  box-shadow: 0 14px 30px rgb(0 0 0 / 12%);
+}

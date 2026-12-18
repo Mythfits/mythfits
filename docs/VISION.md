@@ -1,34 +1,45 @@
 # Vision | Mythfits
 
+This document separates what Mythfits says publicly from what it holds as internal direction. The public site, metadata and marketing use only the public positioning. This repository is public, so nothing confidential belongs in this file.
+
 ## Why we exist
-Every idea starts as an ember. Someone notices a problem, imagines a better way, or wishes something existed. Too many worthwhile ideas never reach the world because their originators lack the technical skills, resources or connections to develop them.
 
-Mythfits exists to help open that door. Our aim is to bring engineering, open minds and experimentation to ideas that help people live more fully, strengthen communities and care for the planet. Technology should improve the human experience, not replace it.
+We believe progress shouldn't be limited by the resources available to pursue it. Technology should improve the human experience, not replace it.
 
-## What we do today
-Start with a human-centered engineering and prototyping studio. Work alongside people who care about an idea, rather than treating them merely as clients handing over requirements. Explore the problem together, prototype something tangible, and test/refine it with the people it is meant to help.
+## Public positioning (V2)
 
-Examples of fit: tools that support real-world exploration, family safety, community participation, intentional living, resource sharing and caring for the natural world. Software and connected devices are possible mediums, not the mission itself.
+Mythfits is an independent product and operations studio. We help businesses and communities accomplish more, with less, in less time, combining strategy, technology and operations.
 
-The founder prefers building with people who care about a problem, including those who cannot afford a conventional agency. Shared ownership (including equity where appropriate), paid engagements and other mutually agreed arrangements can be considered. Clarify contributions, responsibilities, costs and ownership before beginning; do not promise free work, investment, acceptance or particular terms.
+Mythfits does two kinds of work:
 
-## Where we're going
-The long-term aspiration is a multidisciplinary, human-centered innovation lab and gathering place organized around a common hearth. Envision a circular hub with distinct spaces where people from different disciplines collaborate:
+- **Paid client engagements.** Four outcome-centered offerings: product development, operational improvement and automation, technology modernization, and ongoing partnership. We agree on scope, success criteria and responsibilities before work begins.
+- **Owned products.** YourPTA, The Forge and The Hearth are products Mythfits develops and operates itself. They show how we work. The Forge is internal operating infrastructure, not a product offered to clients. Describe each product's release status accurately.
 
-| Working concept | Purpose |
-|---|---|
-| Central hearth | Shared ideas, community, connection and collaboration |
-| Tinker Town | Engineering, making, prototyping and technology |
-| Druid's Grove | Nature, botany and earth sciences |
-| Serenity Peak | Reflection, mindfulness and mental well-being |
-| Proving Grounds | Movement, physical exploration and growth |
-| Science Lab | Experimentation and discovery |
-| Art and craft space | Creative expression, design and storytelling |
-| Tower of Knowledge | Reading, learning, study and knowledge exchange |
+What sets the studio apart:
 
-These are working concepts for the future, not facilities that currently exist. The initial engineering studio is the first practical step toward that vision. Make this distinction unmistakable in public copy.
+- **Human-centered mission.** The work should improve a real outcome for people and give them more agency.
+- **Resourcefulness.** Reuse what works, simplify what doesn't, and make every resource count.
+- **Speed.** Decide close to the work, test early and shorten the path to value.
+- **Long-term ownership.** Consider what it takes to operate, maintain and improve a solution after delivery.
+
+Mythfits is small by design: two complementary operators, Zach Diehl and Kerry Diehl. Founder descriptions on the site are drafts until both approve them.
+
+### What changed from V1
+
+V1 presented Mythfits as an engineering and prototyping studio that invited people to submit ideas and preferred shared ownership, including equity. V2 replaces that:
+
+- Paid engagements are the default commercial arrangement. Shared ownership or equity is no longer a stated preference. If either is ever considered, it is a case-by-case business decision for the founders and is not advertised.
+- The idea submission flow gives way to a commercial inquiry.
+- Commercial success is what lets Mythfits explore further and make solutions accessible to more people, including underserved communities.
+
+## Internal direction (not public messaging)
+
+The long-term aspiration is a multidisciplinary, human-centered gathering place organized around a common hearth, where people from different disciplines collaborate. This remains an aspiration. No facility exists and none is promised.
+
+Keep it out of public pages: no location design, no illustration of a future facility, no named physical spaces and no promise about a future location. The V1 concept illustration is kept in `docs/archive/v1/` and is no longer served by the site. The Hearth product is a digital product and is described on its own terms.
 
 ## Decision lens
-Does the work improve a real human or ecological outcome? Does it give people more agency, not more dependence? Can we learn something useful by building a small first version? Are the people affected included in the process? Are we being transparent about what exists and what remains aspirational?
 
-Avoid novelty for novelty's sake, extractive engagement, generic agency positioning and technology that distances people from the life they want to live. Mythfits should feel imaginative and grounded at once.
+Does the work improve a real human or organizational outcome? Does it give people more agency, not more dependence? Is it the simplest solution that creates the value? Can we stand behind it over time? Are we honest about what exists and what remains aspirational?
+
+Avoid unsupported claims, invented results, discounted-hours positioning and technology that distances people from the life they want to live.

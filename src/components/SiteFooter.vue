@@ -1,17 +1,15 @@
 <script setup>
 import { site } from "../content/site.js";
+import BrandLink from "./BrandLink.vue";
 </script>
 
 <template>
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <picture>
-        <source srcset="/brand/logo-dark-background-stacked.webp" type="image/webp" />
-        <img :src="site.stackedLogo" alt="Mythfits" width="1774" height="887" loading="lazy" decoding="async" />
-      </picture>
-      <p class="footer-lines">{{ site.footer.text }}</p>
-      <nav aria-label="Footer">
-        <a v-for="item in site.nav" :key="item.id" :href="`#${item.id}`">{{ item.label }}</a>
+  <footer class="site-footer dark">
+    <div class="shell footer-row">
+      <BrandLink />
+      <p>{{ site.footer.text }}</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a v-for="item in site.footer.links" :key="item.href" :href="item.href">{{ item.label }}</a>
       </nav>
     </div>
   </footer>

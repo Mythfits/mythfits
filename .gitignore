@@ -2,6 +2,7 @@ node_modules
 dist
 dist-server
 data/submissions.json
+data/inquiries.json
 public/brand
 public/hero
 public/icons
@@ -10,3 +11,4 @@ public/apple-touch-icon.png
 _opt_test
 .DS_Store
 *.log
+public/work

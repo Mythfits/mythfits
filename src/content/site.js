@@ -1,241 +1,386 @@
 /**
  * Public copy for the Mythfits site.
- * Edit this file to change headings, paragraphs, navigation, and form labels.
- * Images are copied from mythfits-assets into public/ when you run the preview.
+ * Edit this file to change headings, paragraphs, navigation, metadata and form labels.
+ * Images are copied from mythfits-assets into public/ when you run the site.
+ *
+ * A heading is a list of segments. `accent` colors a segment and `breakAfter`
+ * starts a new line after it.
  */
+
+const defaultCallout = {
+  title: "What could we accomplish together?",
+  text: "Tell us what you are trying to achieve. We’ll explore where we can make a meaningful difference.",
+  action: { label: "Let’s Talk", href: "/contact" },
+};
 
 export const site = {
   name: "Mythfits",
-  url: "https://mythfits.io/",
+  url: "https://mythfits.io",
   description:
-    "At Mythfits, we bring engineering, open minds, and experimentation to ideas that help people live more fully, strengthen communities, and care for the planet.",
+    "Mythfits is an independent product and operations studio. We help businesses and communities accomplish more, with less, in less time.",
   seo: {
     knowsAbout: [
-      "Software engineering",
-      "Artificial intelligence",
-      "Rapid prototyping",
-      "Product discovery",
-      "Social impact technology",
-      "Community technology",
-      "Climate and environmental technology",
+      "Product development",
+      "Operational improvement",
+      "Process automation",
+      "Technology modernization",
     ],
     serviceTypes: [
-      "Engineering partnership",
-      "AI development",
-      "Prototype development",
-      "User testing and iteration",
+      "Product development",
+      "Operational improvement",
+      "Technology modernization",
+      "Ongoing partnership",
     ],
   },
   shareImage: "/hero/og-image.jpg",
   logo: "/brand/logo-light-background.png",
-  emblem: "/brand/phoenix-emblem.png",
-  stackedLogo: "/brand/logo-dark-background-stacked.png",
+  mark: { src: "/brand/phoenix-mark.webp", width: 280, height: 185 },
+  wordmark: ["Myth", "fits"],
   nav: [
-    { id: "approach", label: "Our approach" },
-    { id: "vision", label: "The vision" },
-    { id: "talk", label: "Let's talk", cta: true },
+    { href: "/capabilities", label: "Capabilities" },
+    { href: "/work", label: "Our Work" },
+    { href: "/about", label: "About Us" },
+    { href: "/contact", label: "Let’s Talk", cta: true },
   ],
-  hero: {
-    title: "Every idea starts\nas an ember.",
-    paragraphs: [
-      "Something you notice. Something you wish existed. A possibility that stays with you.",
-      "It takes care, work, and people willing to build to turn that ember into a flame.",
-      "At Mythfits, we bring engineering, open minds, and experimentation to ideas that help people live more fully, strengthen communities, and care for the planet.",
+  footer: {
+    text: "Ideas into reality.",
+    links: [
+      { href: "/capabilities", label: "Capabilities" },
+      { href: "/work", label: "Our work" },
+      { href: "/about", label: "About us" },
+      { href: "/contact", label: "Contact" },
     ],
-    primaryCta: { label: "Bring your ember", href: "#talk" },
-    image: "/hero/phoenix-awakening.webp",
-    revealTitle: "Together, we bring it to life.",
-    revealLead: "Engineering, creativity and experimentation for a more human world.",
   },
+  // Shared across pages: the homepage summarizes what the inner pages describe in full.
+  capabilities: [
+    {
+      id: "product-development",
+      eyebrow: "Product development",
+      title: "Build something new.",
+      text: "Turn an opportunity into a useful, sustainable product.",
+      examples: [
+        "Product discovery and prioritization",
+        "Prototype and validate with users",
+        "Design, build and launch a maintainable product",
+      ],
+    },
+    {
+      id: "operational-improvement",
+      eyebrow: "Operational improvement",
+      title: "Make more possible.",
+      text: "Find the friction in your work and eliminate it, through better processes, tools and thoughtful automation.",
+      examples: [
+        "Map workflows and recurring bottlenecks",
+        "Simplify or eliminate unnecessary steps",
+        "Automate repetitive work where it creates value",
+      ],
+    },
+    {
+      id: "technology-modernization",
+      eyebrow: "Technology modernization",
+      title: "Move beyond limitations.",
+      text: "Replace disconnected or outdated systems with foundations that support growth.",
+      examples: [
+        "Evaluate existing systems and total cost",
+        "Integrate tools and reduce duplication",
+        "Modernize incrementally with clear priorities",
+      ],
+    },
+    {
+      id: "ongoing-partnership",
+      eyebrow: "Ongoing partnership",
+      title: "Grow with confidence.",
+      text: "Gain a partner who understands the bigger picture and can help you make and execute technology decisions.",
+      examples: [
+        "Plan improvements around business outcomes",
+        "Maintain and evolve agreed systems",
+        "Build long-term capability without unnecessary overhead",
+      ],
+    },
+  ],
   process: [
+    { title: "Understand", text: "Find the real problem, not just the requested solution." },
+    { title: "Simplify", text: "Challenge assumptions and remove unnecessary work." },
+    { title: "Create", text: "Build the right solution with focus and care." },
+    { title: "Operate", text: "Keep it reliable, maintainable and economical." },
+    { title: "Evolve", text: "Measure what matters and improve with experience." },
+  ],
+  // Product images are real screenshots supplied by Zach (Forge task MTH-005). Sources are in mythfits-assets/work.
+  products: [
     {
-      icon: "/icons/explore.svg",
-      title: "Explore",
-      text: "Find a way forward.",
+      id: "pta",
+      tag: "Community technology",
+      name: "YourPTA",
+      tagline: "Less administration. More community.",
+      screenshot: {
+        src: "/work/yourpta-1520.webp",
+        srcset: "/work/yourpta-760.webp 760w, /work/yourpta-1520.webp 1520w",
+        width: 1520,
+        height: 727,
+        alt: "Screenshot of a school PTA home page built on YourPTA, with a welcome message, Join and Volunteer buttons, and links to the calendar, newsletters and volunteering",
+      },
+      summary: "The everyday work of parent-teacher associations should be simpler. YourPTA is designed to reduce administrative burden, preserve knowledge across volunteer leadership transitions and make technology accessible.",
+      demonstrates: "A recurring organizational problem, approached as a reusable product rather than a one-off website.",
     },
     {
-      icon: "/icons/prototype.svg",
-      title: "Prototype",
-      text: "Make the idea tangible.",
+      id: "forge",
+      tag: "Internal operations platform",
+      name: "The Forge",
+      tagline: "A better way to work.",
+      screenshot: {
+        src: "/work/the-forge-1520.webp",
+        srcset: "/work/the-forge-760.webp 760w, /work/the-forge-1520.webp 1520w",
+        width: 1520,
+        height: 731,
+        alt: "Screenshot of The Forge dashboard, showing projects, a task board, recent handoffs, quality gates, the playbook and the roadmap",
+      },
+      summary: "Our internal operating environment brings product development, organizational knowledge and collaboration together, helping a small team coordinate work without unnecessary handoffs.",
+      demonstrates: "A practical example of designing the way we work, not just the products we deliver.",
     },
     {
-      icon: "/icons/refine.svg",
-      title: "Test & refine",
-      text: "Learn. Tinker. Repeat.",
+      id: "hearth",
+      tag: "Intentional living",
+      name: "The Hearth",
+      tagline: "Discover what you’re capable of becoming.",
+      screenshot: {
+        src: "/work/the-hearth-1520.webp",
+        srcset: "/work/the-hearth-760.webp 760w, /work/the-hearth-1520.webp 1520w",
+        width: 1520,
+        height: 725,
+        alt: "Screenshot of The Hearth explore screen, a wheel of eight disciplines around a central ember with The Kitchen selected",
+      },
+      summary: "A digital space for exploring interests, developing skills and pursuing meaningful experiences, inspired by a belief that personal growth should extend beyond the screen.",
+      demonstrates: "An exploration of how imaginative technology can encourage people to engage more fully with life.",
     },
   ],
-  approach: {
-    id: "approach",
-    eyebrow: "Our approach",
-    title: "Give the idea somewhere to grow.",
-    intro:
-      "Start with something you've noticed, a sketch, or an early prototype. You bring what you know about the problem. We bring engineering and prototyping. Together we choose a small first step that can teach us something.",
-    steps: [
-      {
-        icon: "/icons/explore.svg",
-        title: "Explore",
-        text: "Tell us who runs into the problem, what they do today, and what you've already tried. Together we decide what we need to learn first.",
+  // Founder descriptions are drafts until Zach and Kerry approve them.
+  founders: [
+    {
+      name: "Zach Diehl",
+      strengths: "Engineering, product development and technology operations.",
+      about: "Engineering leadership, product development and resourceful technology operations.",
+    },
+    {
+      name: "Kerry Diehl",
+      strengths: "Operations, product strategy and the customer experience.",
+      about: "Product judgment, customer perspective, operations and community leadership.",
+    },
+  ],
+  pages: {
+    home: {
+      meta: {
+        title: "A better future. Built differently. | Mythfits",
+        description:
+          "Mythfits is an independent product and operations studio. We help businesses and communities accomplish more, with less, in less time.",
       },
-      {
-        icon: "/icons/prototype.svg",
-        title: "Prototype",
-        text: "We build the simplest version we can try, such as a mockup, a small tool, or a device prototype. You help us check it against the way people would actually use it.",
+      hero: {
+        eyebrow: "Independent product & operations studio",
+        title: [
+          { text: "A better future.", breakAfter: true },
+          { text: "Built differently.", accent: true },
+        ],
+        paragraphs: [
+          "We believe progress shouldn't be limited by the resources available to pursue it.",
+          "We help businesses and communities accomplish more, with less, in less time. Combining strategy, technology and operational excellence to turn possibility into progress.",
+        ],
+        actions: [
+          { label: "Work With Us", href: "/contact" },
+          { label: "Explore Our Work", href: "/work", secondary: true },
+        ],
+        image: {
+          src: "/hero/phoenix-awakening.webp",
+          width: 1100,
+          height: 825,
+          alt: "A copper phoenix rises from glowing embers, one wing unfinished and one complete",
+        },
+        mission: "Technology should improve the human experience, not replace it.",
       },
-      {
-        icon: "/icons/refine.svg",
-        title: "Test & refine",
-        text: "We try the prototype with the people it could help. What they do and tell us guides what we change, what we test next, and whether the idea is worth pursuing.",
+      different: {
+        eyebrow: "Why we’re different",
+        title: [
+          { text: "Doing more.", breakAfter: true },
+          { text: "With less. " },
+          { text: "Faster.", accent: true },
+        ],
+        text: "We’re operators, not just engineers. We look at the whole problem, challenge unnecessary complexity and focus our effort where it creates the most value. Better outcomes don’t have to come with bigger teams or bigger budgets.",
+        pillars: [
+          {
+            label: "Capability",
+            title: "Think across disciplines.",
+            text: "Strategy, design, engineering and operations work together, not in isolated handoffs.",
+          },
+          {
+            label: "Resourcefulness",
+            title: "Make every resource count.",
+            text: "Reuse what works, simplify what doesn't and reinvest the time and resources we save.",
+          },
+          {
+            label: "Execution",
+            title: "Shorten the path to value.",
+            text: "Make decisions close to the work, test early and build sustainable solutions that keep delivering.",
+          },
+        ],
       },
-    ],
-    commitmentsHeadline: "How we work together",
-    commitments: [
-      {
-        title: "Bring what you know.",
-        text: "Your firsthand experience, community relationships, or ability to try something in a real setting can shape the work. You can contribute from the start with the skills you already have.",
+      capabilities: {
+        eyebrow: "What we do",
+        title: [{ text: "Your challenges.", breakAfter: true }, { text: "Our capabilities." }],
+        lede: "From growing businesses to volunteer-led organizations, we work with people who want to make the most of what they have.",
+        action: { label: "Explore Capabilities", href: "/capabilities" },
       },
-      {
-        title: "Agree on a first step.",
-        text: "We compare how much time each of us can give, what skills the project needs, and what it might cost. Together we choose a first step we can realistically take.",
+      work: {
+        eyebrow: "What we’re building",
+        title: [{ text: "We don’t just advise.", breakAfter: true }, { text: "We build." }],
+        text: "Our own products are where we put our principles into practice.",
+        action: { label: "View Our Work", href: "/work", secondary: true },
+        cardLink: "Explore the project",
       },
-      {
-        title: "Choose a partnership arrangement.",
-        text: "We prefer shared ownership when it fits the project, including equity where appropriate. Paid engagements and other arrangements are also possible by mutual agreement.",
+      process: {
+        eyebrow: "How we operate",
+        title: "From possibility to progress.",
+        lede: "We look beyond delivery and consider what it takes for a solution to thrive over time.",
       },
-      {
-        title: "Set the terms before building.",
-        text: "We agree on what each person will do, what costs are involved, who owns what we create, and how it can be used.",
+      founders: {
+        eyebrow: "Who we are",
+        title: [{ text: "Small by design.", breakAfter: true }, { text: "Ambitious by nature." }],
+        lede: "We’re Zach and Kerry, two complementary operators building Mythfits around a simple belief: capability matters more than size.",
+        text: "We combine our strengths to solve meaningful problems, build sustainable solutions and create more value with fewer resources.",
+        action: { label: "Get to Know Us", href: "/about" },
       },
-    ],
-    nextStep: "Tell us what you've noticed and where you'd like help.",
-  },
-  vision: {
-    id: "vision",
-    eyebrow: "The vision",
-    title: "Good ideas deserve a way into the world.",
-    studioTitle: "What we do today",
-    studio:
-      "Mythfits is an engineering and prototyping studio. We work alongside people who care about an idea, building small versions they can try with the people it could help.",
-    hearthTitle: "A place to gather around a shared hearth",
-    hearth:
-      "Our long-term vision is a gathering place where people can bring a question and find collaborators with different skills. Around the hearth, a gardener might bring a growing problem to an engineer. A maker could sketch a tool with them and bring it back to the group to try.",
-    caption: "Concept illustration of the future Mythfits lab.",
-    spacesTitle: "Spaces we imagine around the hearth",
-    spaces: [
-      {
-        name: "Tinker Town",
-        purpose: "A workshop for engineering, making, and prototyping where people could turn sketches into things they can try.",
+      callout: defaultCallout,
+    },
+    capabilities: {
+      meta: {
+        title: "Capabilities | Mythfits",
+        description:
+          "Whether you are launching something new or improving how your organization works, Mythfits focuses on outcomes rather than hours, tools or unnecessary layers.",
       },
-      {
-        name: "Druid’s Grove",
-        purpose: "A place to work with plants, observe living systems, and explore questions about how we care for the natural world.",
+      hero: {
+        eyebrow: "Capabilities",
+        title: [
+          { text: "More capability.", breakAfter: true },
+          { text: "Less complexity.", accent: true },
+        ],
+        lede: "Whether you are launching something new or improving how your organization works, we focus on outcomes rather than hours, tools or unnecessary layers.",
       },
-      {
-        name: "Serenity Peak",
-        purpose: "A quiet space for reflection, mindfulness, and exploring what helps people make room for mental well-being.",
+      examplesTitle: "What this could look like",
+      approach: {
+        eyebrow: "How we work",
+        title: "Start with the outcome.",
+        lede: "We agree on a practical scope, meaningful success criteria and clear responsibilities before work begins. Projects can stand alone or evolve into ongoing partnerships.",
       },
-      {
-        name: "Proving Grounds",
-        purpose: "A space for movement, physical exploration, and finding ways to stretch what we can do.",
+      callout: { ...defaultCallout, title: "Let’s solve something together." },
+    },
+    work: {
+      meta: {
+        title: "Our Work | Mythfits",
+        description:
+          "The products Mythfits is developing reflect our curiosity, our capabilities and our belief that thoughtfully designed technology can make everyday life better.",
       },
-      {
-        name: "Science Lab",
-        purpose: "A place to ask questions, run experiments, and share what we discover.",
+      hero: {
+        eyebrow: "Our work",
+        title: [{ text: "Ideas into " }, { text: "reality.", accent: true }],
+        lede: "The products we are developing reflect our curiosity, our capabilities and our belief that thoughtfully designed technology can make everyday life better.",
       },
-      {
-        name: "Art and craft space",
-        purpose: "A studio for making, designing, and telling stories that give ideas a form other people can experience.",
+      demonstratesLabel: "What it demonstrates:",
+      callout: {
+        ...defaultCallout,
+        title: "Let’s build what comes next.",
+        text: "Have an operational challenge or a new product in mind? We’d love to hear what you’re trying to accomplish.",
       },
-      {
-        name: "Tower of Knowledge",
-        purpose: "A place to read, study, and share knowledge so each project can build on what others have learned.",
+    },
+    about: {
+      meta: {
+        title: "About Us | Mythfits",
+        description:
+          "Mythfits is a company that prioritizes capability over size, creating real value today and expanding what we can contribute tomorrow.",
       },
-    ],
-  },
-  fit: {
-    id: "fit",
-    eyebrow: "What belongs here",
-    title: "What do you wish existed?",
-    paragraphs: [
-      "A quiet signal that helps someone care for their plants. A tool that helps parents stay aware while children explore. A better way for neighbors to share resources or spend time together.",
-    ],
-    intro: "We're interested in ideas that help people:",
-    points: [
-      "Live with more intention and awareness.",
-      "Explore, learn, and participate in the world.",
-      "Build stronger relationships and communities.",
-      "Care for living things and the planet we share.",
-    ],
-    closing:
-      "An idea doesn't have to change everyone's life to matter. Tell us whose life it could improve, and how.",
-  },
-  faq: {
-    id: "questions",
-    eyebrow: "Questions",
-    title: "A few things you might be wondering.",
-    items: [
-      {
-        question: "How developed does my idea need to be?",
-        answer:
-          "You can come with a sketch, an early prototype, or a problem you haven't figured out yet. Help us understand what you've noticed, why you care, and what you hope could be different.",
+      hero: {
+        eyebrow: "About Mythfits",
+        title: [
+          { text: "Small by design.", breakAfter: true },
+          { text: "Ambitious by nature.", accent: true },
+        ],
+        lede: "We’re building a company that prioritizes capability over size, creating real value today and expanding what we can contribute tomorrow.",
       },
-      {
-        question: "Do I need technical experience?",
-        answer:
-          "No. You might bring firsthand experience, community relationships, research, creative skills, or the ability to test something in a real setting. We work out how our contributions fit together.",
+      people: {
+        eyebrow: "The people behind Mythfits",
+        title: "Two complementary operators.",
+        text: "We believe good decisions happen close to the work. Our direct, multidisciplinary approach brings business understanding, technical execution and a human perspective together.",
       },
-      {
-        question: "What can Mythfits help build?",
-        answer:
-          "Our starting point is engineering and prototyping, including software, connected devices, and tools people can use in everyday life. We explore what a project needs and are honest about what we can take on and where other expertise is needed.",
+      philosophy: {
+        eyebrow: "Our operating philosophy",
+        title: "Purpose and progress belong together.",
+        lede: "We pursue work that creates genuine value. Commercial success gives us the freedom to explore further, help underserved communities and make meaningful solutions accessible to more people.",
+        values: [
+          { title: "Resourcefulness", text: "Grow capability, not complexity." },
+          { title: "Craftsmanship", text: "Create things we are proud to stand behind." },
+          { title: "Independence", text: "Build a sustainable business with the freedom to do good." },
+        ],
       },
-      {
-        question: "How do you choose projects?",
-        answer:
-          "We look at who the idea could help, the commitment behind it, and whether we have the capacity and skills to make a useful contribution. Together, we need to be able to identify a practical first step.",
+      callout: defaultCallout,
+    },
+    contact: {
+      meta: {
+        title: "Contact | Mythfits",
+        description:
+          "Tell Mythfits what’s standing between where you are and where you want to be. Let’s explore a better way forward.",
       },
-      {
-        question: "What if I don't have funding?",
-        answer:
-          "You can reach out before you have funding. If there's a fit, we talk through what each person can contribute, any project costs, and whether there's a first step within reach. Shared ownership is our preference when it fits the project. We agree on the arrangement together before building.",
+      hero: {
+        eyebrow: "Contact",
+        title: [
+          { text: "What are you trying", breakAfter: true },
+          { text: "to " },
+          { text: "accomplish?", accent: true },
+        ],
+        lede: "Tell us what’s standing between where you are and where you want to be. Let’s explore a better way forward.",
       },
-      {
-        question: "Who owns what we create?",
-        answer:
-          "We agree on ownership and how the work can be used before building begins. The arrangement depends on the project and the partnership, and should be clear to everyone involved.",
+    },
+    notFound: {
+      meta: {
+        title: "Page not found | Mythfits",
+        description: "This page doesn’t exist on the Mythfits site.",
       },
-      {
-        question: "What happens after I reach out?",
-        answer:
-          "We review what you share for fit and capacity. If there's a promising way to work together, we'll arrange a conversation to explore the idea and a possible first step.",
+      hero: {
+        eyebrow: "Page not found",
+        title: [{ text: "We couldn’t find " }, { text: "that page.", accent: true }],
+        lede: "The address may have changed, or the page may never have existed.",
+        actions: [
+          { label: "Go to the homepage", href: "/" },
+          { label: "Contact us", href: "/contact", secondary: true },
+        ],
       },
-    ],
+    },
   },
   form: {
-    id: "talk",
-    eyebrow: "Let's talk",
-    title: "Tell us what's been on your mind.",
-    intro: [
-      "You don't need a polished pitch. Share the idea, the problem behind it, and why it matters to you.",
-      "Tell us where you're stuck and what you'd like to contribute. We'll see whether there's a way to move it forward together.",
-    ],
-    requiredNote: "All fields are required unless marked optional.",
-    privacyNote: "We use what you share to review your idea and reply if there’s a fit. Leave out confidential details and other people’s personal information.",
-    submit: "Send your idea",
-    sending: "Sending your idea…",
-    successTitle: "Your idea was received.",
-    successBody:
-      "Thank you. We'll review it for fit and capacity. If there's a promising way to move it forward together, we'll reply at the email you gave us.",
-    another: "Send another idea",
+    title: "Let’s talk.",
+    intro:
+      "Whether you’re improving an established business, supporting a community or building something new, we’re interested in the problem you want to solve.",
+    nextTitle: "What happens next?",
+    nextText:
+      "We’ll explore the challenge, assess where our capabilities could make a difference and agree on a practical next step if there’s a fit.",
+    requiredNote: "Fields are required unless marked optional.",
+    optional: "(optional)",
+    privacyNote:
+      "We use what you share to understand your inquiry and reply. Leave out confidential details and other people’s personal information.",
+    submit: "Start a Conversation",
+    sending: "Sending your message…",
+    successTitle: "Your message was received.",
+    successBody: "Thank you. We’ll review what you shared and reply at the email you gave us.",
+    another: "Send another message",
+    tooLong: "Your message is too long to send. Shorten it and try again.",
+    sendFailed: "We couldn’t send your message. Try again in a moment.",
+    unreachable: "We couldn’t reach Mythfits. Check your connection and try again.",
+    helpPlaceholder: "Choose a category",
     fields: {
       name: "Your name",
-      email: "Your email",
-      idea: "What's your idea, or the problem you want to solve?",
-      helps: "Who could it help, and how?",
-      tried: "What have you tried or learned so far?",
-      contribute: "What would you bring to the work, and where do you need help?",
+      email: "Email",
+      organization: "Business or organization",
+      help: "What type of help are you looking for?",
+      message: "What are you trying to accomplish?",
     },
   },
-  footer: {
-    text: "Engineering, open minds, and experimentation.\nIdeas into reality.",
-  },
 };
+
+export function headingText(segments) {
+  return segments.map((segment) => segment.text.trim()).join(" ");
+}
