@@ -1,6 +1,6 @@
 # Mythfits website
 
-The website for Mythfits, an independent product and operations studio. It is a Vue 3 and Vite site with five routes: `/`, `/capabilities`, `/work`, `/about` and `/contact`. The production build prerenders each route to its own HTML file with its metadata and structured data. Vite serves the local contact form endpoint and writes valid local submissions to the ignored `data/submissions.json` file. The separate Vercel function handles production submissions through Resend.
+The website for Mythfits, an independent product and operations studio. It is a Vue 3 and Vite site with five routes: `/`, `/capabilities`, `/work`, `/about` and `/contact`. The production build prerenders each route to its own HTML file with its metadata and structured data. Vite serves the local contact form endpoint and writes valid local inquiries to the ignored `data/inquiries.json` file. The separate Vercel function handles production submissions through Resend.
 
 ## Local Development
 
@@ -13,11 +13,11 @@ Install the runtime, package manager, and development services required by this 
 
 ### Environment Configuration
 
-Local development needs no environment file: the Vite contact form endpoint writes to `data/submissions.json` and sends no email.
+Local development needs no environment file: the Vite contact form endpoint writes to `data/inquiries.json` and sends no email.
 
 Never commit real credentials or use production credentials for routine local development.
 
-The production contact form function (`api/ideas.js`) reads `RESEND_API_KEY`, `IDEAS_FROM` and `IDEAS_TO` from the Vercel project settings. Use scoped development credentials if you test it outside production.
+The production contact form function (`api/inquiries.js`) reads `RESEND_API_KEY`, `IDEAS_FROM` and `IDEAS_TO` from the Vercel project settings. Use scoped development credentials if you test it outside production.
 
 ### Running the Site
 

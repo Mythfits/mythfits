@@ -2,6 +2,7 @@ node_modules
 dist
 dist-server
 data/submissions.json
+data/inquiries.json
 public/brand
 public/hero
 public/icons

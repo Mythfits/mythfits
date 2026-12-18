@@ -351,30 +351,32 @@ export const site = {
       },
     },
   },
-  // The V1 idea form stays in service on /contact until the commercial inquiry form replaces it.
   form: {
-    id: "talk",
-    eyebrow: "Let's talk",
-    title: "Tell us what's been on your mind.",
-    intro: [
-      "You don't need a polished pitch. Share the idea, the problem behind it, and why it matters to you.",
-      "Tell us where you're stuck and what you'd like to contribute. We'll see whether there's a way to move it forward together.",
-    ],
-    requiredNote: "All fields are required unless marked optional.",
-    privacyNote: "We use what you share to review your idea and reply if there’s a fit. Leave out confidential details and other people’s personal information.",
-    submit: "Send your idea",
-    sending: "Sending your idea…",
-    successTitle: "Your idea was received.",
-    successBody:
-      "Thank you. We'll review it for fit and capacity. If there's a promising way to move it forward together, we'll reply at the email you gave us.",
-    another: "Send another idea",
+    title: "Let’s talk.",
+    intro:
+      "Whether you’re improving an established business, supporting a community or building something new, we’re interested in the problem you want to solve.",
+    nextTitle: "What happens next?",
+    nextText:
+      "We’ll explore the challenge, assess where our capabilities could make a difference and agree on a practical next step if there’s a fit.",
+    requiredNote: "Fields are required unless marked optional.",
+    optional: "(optional)",
+    privacyNote:
+      "We use what you share to understand your inquiry and reply. Leave out confidential details and other people’s personal information.",
+    submit: "Start a Conversation",
+    sending: "Sending your message…",
+    successTitle: "Your message was received.",
+    successBody: "Thank you. We’ll review what you shared and reply at the email you gave us.",
+    another: "Send another message",
+    tooLong: "Your message is too long to send. Shorten it and try again.",
+    sendFailed: "We couldn’t send your message. Try again in a moment.",
+    unreachable: "We couldn’t reach Mythfits. Check your connection and try again.",
+    helpPlaceholder: "Choose a category",
     fields: {
       name: "Your name",
-      email: "Your email",
-      idea: "What's your idea, or the problem you want to solve?",
-      helps: "Who could it help, and how?",
-      tried: "What have you tried or learned so far?",
-      contribute: "What would you bring to the work, and where do you need help?",
+      email: "Email",
+      organization: "Business or organization",
+      help: "What type of help are you looking for?",
+      message: "What are you trying to accomplish?",
     },
   },
 };

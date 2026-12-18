@@ -34,17 +34,22 @@ In the browser, `src/main.js` matches `location.pathname` to a route and hydrate
 | `src/content/site.js` | All public copy, navigation, page metadata and form labels |
 | `src/routes.js` | Route table and matching |
 | `src/pages/` | One component per route, composing shared components |
-| `src/components/` | Shared components: header, footer, brand link, heroes, call to action band, action links, contact form |
+| `src/components/` | Shared components: header, footer, brand link, heroes, call to action band, action links, product concept panels, process steps, inquiry form |
 | `src/styles/tokens.css` | Design tokens, documented in [brand](BRAND.md) |
-| `src/styles/main.css`, `form.css` | Base, layout and component styles. Styles are global and plain CSS |
+| `src/styles/main.css`, `sections.css`, `previews.css`, `form.css` | Base, section, concept panel and form styles. Styles are global and plain CSS |
 | `mythfits-assets/` | Source images, copied to `public/` by `npm run assets` |
 | `scripts/` | Asset copy, prerender and image optimization |
 | `server/` | Local development plugins and the shared form validation |
-| `api/ideas.js` | Vercel function that emails form submissions through Resend |
+| `api/inquiries.js` | Vercel function that emails inquiries through Resend |
 
 ## Contact form
 
-`IdeaForm.vue` posts JSON to `/api/ideas`. `server/validate-idea.js` validates on both the client and the server. Locally, the Vite plugin in `server/ideas-api.js` handles the request and appends to the ignored `data/submissions.json`. In production, `api/ideas.js` sends the email. Form contents are never logged.
+`InquiryForm.vue` posts JSON to `/api/inquiries` with a name, email, optional organization, optional type of help, and a message. `server/validate-inquiry.js` holds the field limits, the list of help types and the validation, and runs on both the client and the server.
+
+- **Locally**, the Vite plugin in `server/inquiries-api.js` handles the request, rate-limits it and appends valid inquiries to the ignored `data/inquiries.json`. It sends no email.
+- **In production**, the Vercel function `api/inquiries.js` validates again and sends the email through Resend, with the visitor's address as reply-to. It reads `RESEND_API_KEY`, `IDEAS_FROM` and `IDEAS_TO`. The last two names predate the inquiry form and are kept so the existing Vercel configuration works unchanged.
+
+Both paths reject bodies over 20,000 bytes and quietly accept and drop submissions that fill the hidden honeypot field. Form contents are never logged. The V1 endpoint `/api/ideas` no longer exists.
 
 ## Hosting
 
