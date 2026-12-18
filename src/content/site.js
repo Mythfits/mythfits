@@ -134,10 +134,12 @@ export const site = {
     {
       name: "Zach Diehl",
       strengths: "Engineering, product development and technology operations.",
+      about: "Engineering leadership, product development and resourceful technology operations.",
     },
     {
       name: "Kerry Diehl",
       strengths: "Operations, product strategy and the customer experience.",
+      about: "Product judgment, customer perspective, operations and community leadership.",
     },
   ],
   pages: {
@@ -236,6 +238,12 @@ export const site = {
         ],
         lede: "Whether you are launching something new or improving how your organization works, we focus on outcomes rather than hours, tools or unnecessary layers.",
       },
+      examplesTitle: "What this could look like",
+      approach: {
+        eyebrow: "How we work",
+        title: "Start with the outcome.",
+        lede: "We agree on a practical scope, meaningful success criteria and clear responsibilities before work begins. Projects can stand alone or evolve into ongoing partnerships.",
+      },
       callout: { ...defaultCallout, title: "Let’s solve something together." },
     },
     work: {
@@ -268,6 +276,21 @@ export const site = {
           { text: "Ambitious by nature.", accent: true },
         ],
         lede: "We’re building a company that prioritizes capability over size, creating real value today and expanding what we can contribute tomorrow.",
+      },
+      people: {
+        eyebrow: "The people behind Mythfits",
+        title: "Two complementary operators.",
+        text: "We believe good decisions happen close to the work. Our direct, multidisciplinary approach brings business understanding, technical execution and a human perspective together.",
+      },
+      philosophy: {
+        eyebrow: "Our operating philosophy",
+        title: "Purpose and progress belong together.",
+        lede: "We pursue work that creates genuine value. Commercial success gives us the freedom to explore further, help underserved communities and make meaningful solutions accessible to more people.",
+        values: [
+          { title: "Resourcefulness", text: "Grow capability, not complexity." },
+          { title: "Craftsmanship", text: "Create things we are proud to stand behind." },
+          { title: "Independence", text: "Build a sustainable business with the freedom to do good." },
+        ],
       },
       callout: defaultCallout,
     },
