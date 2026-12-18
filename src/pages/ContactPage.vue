@@ -1,5 +1,5 @@
 <script setup>
-import IdeaForm from "../components/IdeaForm.vue";
+import InquiryForm from "../components/InquiryForm.vue";
 import PageHero from "../components/PageHero.vue";
 import { site } from "../content/site.js";
 
@@ -8,5 +8,5 @@ const page = site.pages.contact;
 
 <template>
   <PageHero :hero="page.hero" />
-  <IdeaForm />
+  <InquiryForm />
 </template>

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { MAX_BODY, validateIdea } from "./validate-idea.js";
+import { MAX_BODY, validateInquiry } from "./validate-inquiry.js";
 
 const hits = new Map();
 
@@ -35,7 +35,7 @@ function limited(ip) {
 function attach(server) {
   server.middlewares.use(async (req, res, next) => {
     const url = req.url?.split("?")[0];
-    if (url !== "/api/ideas") return next();
+    if (url !== "/api/inquiries") return next();
 
     res.setHeader("Content-Type", "application/json; charset=utf-8");
 
@@ -63,21 +63,21 @@ function attach(server) {
         return;
       }
 
-      const { idea, errors } = validateIdea(body);
+      const { inquiry, errors } = validateInquiry(body);
       if (Object.keys(errors).length) {
         res.statusCode = 400;
         res.end(JSON.stringify({ ok: false, errors }));
         return;
       }
 
-      const file = resolve(process.cwd(), "data", "submissions.json");
+      const file = resolve(process.cwd(), "data", "inquiries.json");
       mkdirSync(resolve(process.cwd(), "data"), { recursive: true });
       const existing = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
       const list = Array.isArray(existing) ? existing : [];
       list.push({
         id: randomUUID(),
         receivedAt: new Date().toISOString(),
-        ...idea,
+        ...inquiry,
       });
       writeFileSync(file, JSON.stringify(list, null, 2));
 
@@ -94,16 +94,16 @@ function attach(server) {
               ? "We could not read that submission."
               : error.status
                 ? error.message
-                : "We could not save your idea. Please try again.",
+                : "We could not save your message. Please try again.",
         }),
       );
     }
   });
 }
 
-export function ideasApi() {
+export function inquiriesApi() {
   return {
-    name: "mythfits-ideas-api",
+    name: "mythfits-inquiries-api",
     configureServer: attach,
     configurePreviewServer: attach,
   };
