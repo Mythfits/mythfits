@@ -30,7 +30,17 @@ Every page has the shared header, one `h1`, and the shared footer.
 - **Call to action band.** A centered closing invitation linking to `/contact`.
 - **Footer.** Mark and wordmark, the footer line and links to the four inner pages.
 
-The homepage sections below the hero and the bodies of the inner pages are built in their own tasks, following the reference.
+Page bodies, in order:
+
+- **Home.** Why we're different with three pillars, the four capabilities, three product teaser cards linking to their stories, the five process steps, and the founders.
+- **Capabilities.** The four offerings, each with examples of what it could look like, then how an engagement starts and the process steps.
+- **Our Work.** A story for each product at `/work#pta`, `/work#forge` and `/work#hearth`.
+- **About.** The two founders, the operating philosophy and its three values.
+- **Contact.** An introduction, what happens next, and the inquiry form.
+
+### Product concept panels
+
+Until approved screenshots exist, each product is shown with an illustrated panel drawn in HTML and CSS. Every panel carries a visible "Interface concept" label and is exposed to assistive technology as one image with a label that says it is a concept. Don't remove the label or present a panel as a screenshot.
 
 ## Requirements
 
