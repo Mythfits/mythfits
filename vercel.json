@@ -1,10 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "mythfits-gamma.vercel.app" }],
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+      "trailingSlash": false,
+  "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ]
 }

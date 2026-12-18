@@ -101,7 +101,7 @@ async function reset() {
         <div v-if="status === 'success'" class="form-success">
           <h3 ref="successTitle" tabindex="-1">{{ form.successTitle }}</h3>
           <p>{{ form.successBody }}</p>
-          <button class="button button-dark" type="button" @click="reset">{{ form.another }}</button>
+          <button class="button button-secondary" type="button" @click="reset">{{ form.another }}</button>
         </div>
 
         <form

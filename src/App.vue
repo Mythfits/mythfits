@@ -1,25 +1,19 @@
 <script setup>
-import ApproachSection from "./components/ApproachSection.vue";
-import FaqSection from "./components/FaqSection.vue";
-import FitSection from "./components/FitSection.vue";
-import HeroSection from "./components/HeroSection.vue";
-import IdeaForm from "./components/IdeaForm.vue";
-import ProcessSection from "./components/ProcessSection.vue";
 import SiteFooter from "./components/SiteFooter.vue";
 import SiteHeader from "./components/SiteHeader.vue";
-import VisionSection from "./components/VisionSection.vue";
+import { matchRoute } from "./routes.js";
+
+const props = defineProps({
+  path: { type: String, required: true },
+});
+
+const route = matchRoute(props.path);
 </script>
 
 <template>
-  <SiteHeader />
+  <SiteHeader :current="route.path" />
   <main id="main" tabindex="-1">
-    <HeroSection />
-    <ProcessSection />
-    <ApproachSection />
-    <VisionSection />
-    <FitSection />
-    <FaqSection />
-    <IdeaForm />
+    <component :is="route.component" />
   </main>
   <SiteFooter />
 </template>
