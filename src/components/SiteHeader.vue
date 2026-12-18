@@ -1,17 +1,18 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { site } from "../content/site.js";
+import BrandLink from "./BrandLink.vue";
+
+defineProps({
+  current: { type: String, required: true },
+});
 
 const open = ref(false);
 const menuToggle = ref(null);
 
-function close() {
-  open.value = false;
-}
-
 function onKeydown(event) {
   if (event.key !== "Escape" || !open.value) return;
-  close();
+  open.value = false;
   menuToggle.value.focus();
 }
 
@@ -21,14 +22,9 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
 
 <template>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header dark">
     <div class="shell header-bar">
-      <a class="brand" href="#top" @click="close">
-        <picture>
-          <source srcset="/brand/logo-light-background.webp" type="image/webp" />
-          <img :src="site.logo" alt="Mythfits" width="1983" height="793" />
-        </picture>
-      </a>
+      <BrandLink />
 
       <button
         ref="menuToggle"
@@ -38,17 +34,16 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
         aria-controls="site-nav"
         @click="open = !open"
       >
-        <span class="sr-only">{{ open ? "Close menu" : "Open menu" }}</span>
-        <span class="menu-bars" aria-hidden="true"></span>
+        {{ open ? "Close" : "Menu" }}
       </button>
 
-      <nav :id="'site-nav'" class="site-nav" :class="{ open }" :aria-label="site.name">
+      <nav id="site-nav" class="site-nav" :class="{ open }" aria-label="Main navigation">
         <a
           v-for="item in site.nav"
-          :key="item.id"
-          :href="`#${item.id}`"
-          :class="{ cta: item.cta }"
-          @click="close"
+          :key="item.href"
+          :href="item.href"
+          :class="{ button: item.cta }"
+          :aria-current="item.href === current ? 'page' : undefined"
         >
           {{ item.label }}
         </a>

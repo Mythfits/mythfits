@@ -2,9 +2,10 @@ import { fileURLToPath, URL } from "node:url";
 import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vite";
 import { ideasApi } from "./server/ideas-api.js";
+import { staticRoutes } from "./server/static-routes.js";
 
 export default defineConfig({
-  plugins: [vue(), ideasApi()],
+  plugins: [vue(), ideasApi(), staticRoutes()],
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),

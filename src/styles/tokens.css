@@ -1,0 +1,79 @@
+/*
+ * Design tokens for the V2 visual system. docs/BRAND.md explains each role.
+ * Components use the contextual tokens, which a `.dark` surface redefines.
+ */
+:root {
+  /* Palette */
+  --night: #151311;
+  --night-warm: #1e1814;
+  --panel: #211e1b;
+  --ink: #1b1917;
+  --paper: #f8f5f0;
+  --cream: #e8e1d7;
+  --surface: #ffffff;
+  --white: #fffaf4;
+  --copper: #c75e36;
+  --copper-text: #a34626;
+  --gold: #e5a478;
+  --ember: #ef8752;
+  --action: #ae4c2b;
+  --action-hover: #90391f;
+  --muted: #68635c;
+  --muted-on-dark: #c0b7ad;
+  --line: #d7cfc3;
+  --line-on-dark: #4b3a30;
+  --field-line: #8c8377;
+  --danger: #8d2a10;
+
+  /* Contextual roles on a light surface */
+  --text: var(--ink);
+  --text-muted: var(--muted);
+  --accent: var(--copper-text);
+  --rule: var(--line);
+  --focus: var(--action-hover);
+
+  /* Type */
+  --font: Inter, "Segoe UI", Arial, sans-serif;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-lede: clamp(1.05rem, 1.5vw, 1.24rem);
+  --text-eyebrow: 0.8125rem;
+  --text-h1: clamp(2.6rem, 6vw, 5.2rem);
+  --text-h1-home: clamp(2.7rem, 5.75vw, 5.35rem);
+  --text-h2: clamp(2.1rem, 4.4vw, 4.35rem);
+  --text-h3: 1.6rem;
+
+  /* Layout */
+  --shell-max: 1250px;
+  --gutter: 50px;
+  --section-space: 100px;
+  --header-height: 86px;
+  --radius: 3px;
+
+  color-scheme: light;
+}
+
+.dark {
+  --text: var(--white);
+  --text-muted: var(--muted-on-dark);
+  --accent: var(--gold);
+  --rule: var(--line-on-dark);
+  --focus: #ffb075;
+  background: var(--night);
+  color: var(--text);
+}
+
+@media (max-width: 950px) {
+  :root {
+    --gutter: 28px;
+    --section-space: 70px;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --gutter: 18px;
+    --section-space: 62px;
+    --header-height: 68px;
+  }
+}
