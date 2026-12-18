@@ -36,6 +36,7 @@
 .capability-list,
 .work-grid,
 .founder-profiles,
+.team-grid,
 .process-grid {
   margin: 0;
   padding: 0;
@@ -235,6 +236,53 @@
   line-height: 1.5;
 }
 
+.service-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  padding: 38px 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 1rem;
+}
+
+.service-detail:first-child {
+  padding-top: 0;
+}
+
+.service-detail h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+}
+
+.service-detail h3 {
+  margin-bottom: 0.9rem;
+  font-size: 1.35rem;
+}
+
+.service-detail ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: #5f574e;
+  line-height: 1.9;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 36px;
+}
+
+.person {
+  padding: 28px;
+  border-top: 3px solid var(--copper);
+  background: var(--surface);
+}
+
+.person h3 {
+  margin-bottom: 0.75rem;
+}
+
 @media (max-width: 950px) {
   .intro-grid,
   .split {
@@ -252,9 +300,15 @@
 
 @media (max-width: 700px) {
   .intro-grid,
-  .split {
+  .split,
+  .service-detail,
+  .team-grid {
     grid-template-columns: 1fr;
     gap: 25px;
+  }
+
+  .service-detail {
+    padding: 30px 0;
   }
 
   .intro-grid {
